@@ -16,7 +16,10 @@ Write the approved design as a PBIR report inside the PBIP project. The Authorin
 2. Make sure Power BI Desktop is closed.
 3. Build **one page first** and validate it with the skill's validation steps; then build the rest.
 4. Apply the theme and positions from the spec (when the spec came from a provided wireframe, keep its page order, visual order and relative sizes; list every deviation in the build notes); bind visuals to the validated measures; add slicers/filters from the spec.
-5. Avoid Q&A, Bing map, and filled map visuals.
+5. Use only built-in visuals from `docs/powerbi-native-visuals.md`. Never import custom visuals: no
+   `publicCustomVisuals` in `report.json`, no `CustomVisual` resource packages, no `.pbiviz` files, no
+   R/Python visuals. Avoid Q&A, Bing map, filled map and shape map. After generating, scan every `visual.json`
+   `visualType` and `report.json` and fail the build if anything is outside the allowed list.
 6. If the Desktop Bridge is available, use it to reload and capture screenshots. TODO(verify): exact usage in Microsoft's docs.
 
 ## Practical notes (from a real build)

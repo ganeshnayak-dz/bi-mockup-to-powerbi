@@ -45,7 +45,11 @@ Everything in `outputs/` and `powerbi/`, `inputs/`, `CLAUDE.md`, `outputs/gate-l
    - No secrets or tokens in `outputs/`, `powerbi/`, or chat history files (search for token-like strings, `dapi`).
    - Databricks sources use `Databricks.Catalogs` navigation only (no native SQL / `Databricks.Query`).
    - Measure names are Title Case, no underscores; no circular sort-by dependencies; no deprecated visuals
-     (Q&A, Bing map, filled map).
+     (Q&A, Bing map, filled map, shape map).
+   - Built-in visuals only: every `visualType` in `powerbi/**/visual.json`, every `type` in `design-spec.json`,
+     and every mockup `data-pbi-visual` is in the allowed list in `docs/powerbi-native-visuals.md`. `report.json`
+     has no `publicCustomVisuals` and no `CustomVisual` resource package; there are no `.pbiviz` files and no R/Python
+     visuals. Any hit is a blocker.
    - Files in `inputs/` were not modified (compare modified times with the earliest output).
    - Power BI items marked untested are still labelled untested.
 5. **Validation integrity.** Re-read `validation-report.md`: every KPI has a DAX value, SQL value, tolerance

@@ -30,7 +30,8 @@ in mode `generate`, compare against `outputs/design-spec.json` instead and say s
    | Position and size | 10 | grid overlap (IoU) >= 0.6 full, 0.3-0.6 half |
    | Slicers / toggles present | 10 | same fields and style |
    | Theme (colours, font, layout shell) | 5 | matches `theme` in the layout |
-   Visuals marked `Not supported` or deprecated in the layout are scored as `Accepted deviation` (excluded from the
+   A custom visual in the mockup or report never counts as a type match. Visuals marked `Not supported`
+   (including ones that would need a custom visual) or deprecated in the layout are scored as `Accepted deviation` (excluded from the
    denominator) only if the analyst approved the alternative; otherwise they count as misses.
 3. **Visual comparison (best effort, state the limit).** Render the mockup with the built-in browser, screenshot
    each page, and read the matching wireframe page image side by side; note layout, density, colour and label

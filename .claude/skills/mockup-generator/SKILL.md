@@ -15,7 +15,13 @@ Give stakeholders a realistic, data-grounded preview so the design is approved b
 1. **Layout source.** If `outputs/wireframe-decision.md` says mode `provided`, follow `outputs/wireframe-layout.json` (from `wireframe-intake`): same pages, visual order, grid positions, chart types and theme; show unsupported visuals as labelled placeholders with the gap. Otherwise plan pages and visuals (KPI cards, trends, breakdowns, tables) that fit the audience. State the layout in a short plan first.
 2. Run aggregate queries per visual. For client-side filters, aggregate by the filter dimensions (e.g. month x region x product) and embed that result.
 3. Generate **one self-contained HTML file**: inline CSS and vanilla JS, charts as inline SVG, no external requests or CDNs, data embedded as a JSON constant. Working filters/slicers and page tabs. Responsive layout.
-4. Give every visual a `data-kpi-id` (or `data-visual-id`) attribute. Footer shows the source `catalog.schema`, the snapshot timestamp, and a note that numbers are a snapshot.
+   **Power BI-feasible only:** draw each visual as the built-in Power BI visual it will become
+   (`docs/powerbi-native-visuals.md`), with only what that visual can do natively: its data labels, axes,
+   legend, conditional colours, standard tooltip and cross-filter behaviour. No custom-visual look-alikes, no
+   animations, no gradients or shadows Power BI cannot set, and no interactions Power BI has no equivalent for.
+   Show toggles as slicers or buttons (field parameter).
+4. Give every visual a `data-kpi-id` (or `data-visual-id`) attribute and a `data-pbi-visual` attribute naming
+   the allowed Power BI `visualType` it maps to (e.g. `data-pbi-visual="lineClusteredColumnComboChart"`). Footer shows the source `catalog.schema`, the snapshot timestamp, and a note that numbers are a snapshot.
 5. Save the queries used in `outputs/mockup/queries.sql`.
 6. On feedback, change the mockup and list what changed.
 
@@ -35,4 +41,6 @@ Query results exist only in the conversation, so embedded data must be copied by
 ## Rules
 - No number without a query; aggregates only.
 - Do not claim the mockup is live.
+- Every visual maps to a built-in Power BI visual; no custom visuals and nothing Power BI cannot render
+  (see `docs/powerbi-native-visuals.md`). Before GATE 2, list each visual with its `data-pbi-visual` type.
 - **GATE 2:** stop and ask the user to approve the design. With a provided wireframe, ask whether the mockup matches it and list the gaps.

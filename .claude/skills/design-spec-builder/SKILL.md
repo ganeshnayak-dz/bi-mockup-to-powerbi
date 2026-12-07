@@ -16,7 +16,8 @@ Approved `outputs/mockup/index.html`, `outputs/kpis.md`, feedback notes, and `ou
 2. Extract KPI definitions with ground-truth SQL.
 3. Define the target model: tables, grain, columns, relationships.
 4. Follow the schema in `docs/design-spec.example.json`.
-5. Validate: every visual references defined fields/measures; every KPI has an id; JSON parses.
+5. Validate: every visual references defined fields/measures; every KPI has an id; JSON parses; every visual
+   `type` is in the allowed list in `docs/powerbi-native-visuals.md` (no custom, script, deprecated or preview visuals).
 
 ## Outputs
 `outputs/design-spec.json`.
@@ -27,5 +28,8 @@ Approved `outputs/mockup/index.html`, `outputs/kpis.md`, feedback notes, and `ou
 - **Databricks model tables are direct Databricks tables.** Do not specify `nativeQuery`, SQL joins, or SQL-derived columns: DirectQuery rejects them for Databricks. Keep each source table as its own model table (dimensions related many-to-one) and describe derived columns (labels, sort order, display names) as DAX calculated columns.
 - Avoid sort-by cycles: if a visible column needs a custom sort, spec a hidden `X Code`, a calculated `X Order` from it, and a visible calculated `X` sorted by `X Order` (see `semantic-model-builder`).
 - Use `cardVisual` (not the legacy `card`) as the card visual type in `pages[].visuals`.
+- Built-in Power BI visuals only (`docs/powerbi-native-visuals.md`): no AppSource/organizational/`.pbiviz`
+  visuals and no R/Python visuals. Spec toggles as field parameters, deltas and goals as `cardVisual` reference
+  labels, and red/green as conditional formatting.
 - Unmatched dimension keys appear as (Blank); spec them that way instead of an "Unknown" label.
 - **GATE 3:** stop and ask the user to approve the spec.
